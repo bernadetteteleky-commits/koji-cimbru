@@ -27,6 +27,7 @@
   --hero-muted: #B9C4A4;
   --hero-line: #C9DC6E;
   --plate: #FFFFFF;         /* logo plate stays white in both themes */
+  --ctrl: #A3AE9F;          /* control samples in result charts */
   --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
   --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
@@ -35,14 +36,14 @@
   :root:not([data-theme="light"]) {
     --bg: #131813; --surface: #1C241E; --ink: #E9EEE6; --muted: #A3B0A6; --rule: #344038;
     --accent: #B9CC6A; --accent-soft: #2A331A; --mint: #5FD0A8; --meat: #F0A9A2; --meat-soft: #3A2220;
-    --hero-bg: #1F2B12; --hero-ink: #F3F6E8; --hero-muted: #B9C4A4; --hero-line: #C9DC6E; --plate: #FFFFFF;
+    --hero-bg: #1F2B12; --hero-ink: #F3F6E8; --hero-muted: #B9C4A4; --hero-line: #C9DC6E; --plate: #FFFFFF; --ctrl: #6B786E;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --bg: #131813; --surface: #1C241E; --ink: #E9EEE6; --muted: #A3B0A6; --rule: #344038;
   --accent: #B9CC6A; --accent-soft: #2A331A; --mint: #5FD0A8; --meat: #F0A9A2; --meat-soft: #3A2220;
-  --hero-bg: #1F2B12; --hero-ink: #F3F6E8; --hero-muted: #B9C4A4; --hero-line: #C9DC6E; --plate: #FFFFFF;
+  --hero-bg: #1F2B12; --hero-ink: #F3F6E8; --hero-muted: #B9C4A4; --hero-line: #C9DC6E; --plate: #FFFFFF; --ctrl: #6B786E;
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
@@ -161,6 +162,35 @@ footer { border-top: 2px solid var(--ink); }
 footer .wrap { padding-block: 24px 48px; display: flex; flex-direction: column; gap: 18px; font-size: 0.9rem; color: var(--muted); }
 .logos { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center; background: var(--plate); border-radius: 8px; padding: 16px 20px; }
 .logos img { height: 64px; width: auto; }
+
+/* project photos */
+.photos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.photos img { aspect-ratio: 1 / 1; object-fit: cover; }
+@media (max-width: 700px) { .photos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* objective status */
+.objhead { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.done { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; background: var(--accent-soft); color: var(--accent); border-radius: 99px; padding: 3px 10px; white-space: nowrap; }
+
+/* result charts: one linear scale per chart */
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 0.85rem; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.sw { display: inline-block; width: 12px; height: 12px; border-radius: 2px; }
+.sw.c, .ln i.c { background: var(--ctrl); }
+.sw.k, .ln i.k { background: var(--accent); }
+.grp { font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-top: 4px; }
+.hrow { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 10px; align-items: center; font-size: 0.88rem; }
+.hrow > span { min-width: 0; }
+.lines { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.ln { display: flex; align-items: center; gap: 8px; }
+.ln .tr { flex: 1; min-width: 0; }
+.ln i { display: block; height: 11px; border-radius: 2px; }
+.ln b { font-family: var(--mono); font-weight: 500; font-size: 0.78rem; width: 2.6rem; text-align: right; font-variant-numeric: tabular-nums; }
+.scale { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 10px; }
+.scale div { position: relative; height: 1.1rem; font-family: var(--mono); font-size: 0.72rem; color: var(--muted); margin-right: calc(2.6rem + 8px); }
+.scale div span { position: absolute; top: 0; transform: translateX(-50%); }
+@media (max-width: 420px) { .hrow, .scale { grid-template-columns: 6.5rem minmax(0, 1fr); } }
+.caveat { font-size: 0.88rem; color: var(--muted); border-left: 3px solid var(--rule); padding-left: 12px; }
 </style>
 
 </head>
@@ -181,7 +211,7 @@ footer .wrap { padding-block: 24px 48px; display: flex; flex-direction: column; 
       <a class="lang" href="index.html" hreflang="ro" lang="ro" title="Versiunea în limba română">RO</a>
     </nav>
     <div class="hero-text">
-      <span class="kicker">Innovation voucher · USAMV Cluj-Napoca × Cimbru</span>
+      <span class="kicker">Innovation voucher · USAMV Cluj-Napoca × Cimbru · project completed</span>
       <h1>KOJI<span>-</span>CIMBRU</h1>
       <p class="lede">Pork and beef, tenderised in 2-3 days by a noble mould: <em>Aspergillus oryzae</em>.</p>
       <p class="sub">Development and validation of an innovative koji fermentation technology for meat dishes inspired by Romanian gastronomy</p>
@@ -192,10 +222,10 @@ footer .wrap { padding-block: 24px 48px; display: flex; flex-direction: column; 
 <main>
   <div class="wrap">
     <div class="figures" aria-label="The project in figures">
-      <div class="fig"><b>48-72 h</b><span>koji fermentation time</span></div>
-      <div class="fig"><b>2</b><span>applications: pork and beef</span></div>
-      <div class="fig"><b>6 months</b><span>July - December 2026</span></div>
-      <div class="fig"><b>TRL 5</b><span>target technology readiness level</span></div>
+      <div class="fig"><b>72 h</b><span>koji ageing at 2-4 °C, vacuum-packed</span></div>
+      <div class="fig"><b>2</b><span>applications: pork neck and beef</span></div>
+      <div class="fig"><b>31</b><span>panellists in the sensory test</span></div>
+      <div class="fig"><b>TRL 5</b><span>technology readiness level reached</span></div>
     </div>
   </div>
 
@@ -217,11 +247,11 @@ footer .wrap { padding-block: 24px 48px; display: flex; flex-direction: column; 
         <div class="track"><i class="b-trad"></i></div>
       </div>
       <div class="bar-row">
-        <div class="lab"><span>Koji fermentation</span><b>48-72 h</b></div>
+        <div class="lab"><span>Koji ageing</span><b>72 h</b></div>
         <div class="track"><i class="b-koji"></i></div>
       </div>
       <div class="axis"><span>0</span><span>10</span><span>20</span><span>30 days</span></div>
-      <small>Durations estimated from the literature; the project tests them experimentally for pork and beef.</small>
+      <small>Traditional ageing: duration estimated from the literature. Koji ageing: 72 h at 2-4 °C, vacuum-packed, tested in the project on pork neck and beef.</small>
     </div>
     <figure><img src="seasoned.jpg" alt="Raw beef steak seasoned with oil, garlic, rosemary and pepper"></figure>
     </div>
@@ -236,10 +266,10 @@ footer .wrap { padding-block: 24px 48px; display: flex; flex-direction: column; 
     <h2>What we set out to do</h2>
     <p class="goal">A controlled koji fermentation technology for pork and beef dishes that improves sensory quality, shortens ageing, and increases microbiological safety and stability.</p>
     <div class="grid2">
-      <div class="obj"><span class="n">O1</span><h3>Process development and optimisation</h3><p>Setting the technological parameters (culture type and dose, time, temperature, humidity) for two applications: pork, targeting faster tenderisation and umami taste, and beef, targeting aromatic complexity, texture and stability.</p></div>
-      <div class="obj"><span class="n">O2</span><h3>Biochemical and microbiological characterisation</h3><p>Physico-chemical parameters (pH, water activity, proximate analysis, colour), microbiological analysis for food safety, the effect of cooking, and the profile of the compounds formed (free amino acids, peptides, metabolites), including by HPLC.</p></div>
-      <div class="obj"><span class="n">O3</span><h3>Sensory evaluation and validation</h3><p>Texture, aroma, taste and overall acceptability assessed with a 9-point hedonic test, correlated with the analytical data and compared with traditional processing methods.</p></div>
-      <div class="obj"><span class="n">O4</span><h3>Technology transfer and exploitation</h3><p>Technological protocols, technical sheets and implementation guides, plus validation of the applications under real conditions of use at Cimbru.</p></div>
+      <div class="obj"><div class="objhead"><span class="n">O1</span><span class="done">Achieved</span></div><h3>Process development and optimisation</h3><p>Setting the technological parameters (culture type and dose, time, temperature, humidity) for two applications: pork, targeting faster tenderisation and umami taste, and beef, targeting aromatic complexity, texture and stability.</p></div>
+      <div class="obj"><div class="objhead"><span class="n">O2</span><span class="done">Achieved</span></div><h3>Biochemical and microbiological characterisation</h3><p>Physico-chemical parameters (pH, water activity, proximate analysis, colour), microbiological analysis for food safety, the effect of cooking, and the profile of the compounds formed (free amino acids, peptides, metabolites), including by HPLC.</p></div>
+      <div class="obj"><div class="objhead"><span class="n">O3</span><span class="done">Achieved</span></div><h3>Sensory evaluation and validation</h3><p>Texture, aroma, taste and overall acceptability assessed with a 9-point hedonic test, correlated with the analytical data and compared with traditional processing methods.</p></div>
+      <div class="obj"><div class="objhead"><span class="n">O4</span><span class="done">Achieved</span></div><h3>Technology transfer and exploitation</h3><p>Technological protocols, technical sheets and implementation guides, plus validation of the applications under real conditions of use at Cimbru.</p></div>
     </div>
   </div></section>
 
@@ -252,25 +282,69 @@ footer .wrap { padding-block: 24px 48px; display: flex; flex-direction: column; 
       <li><h3>Characterisation and evaluation</h3><p>Physico-chemical, microbiological and biochemical analyses, followed by sensory evaluation.</p></li>
       <li><h3>Validation and transfer</h3><p>Validation in the Cimbru kitchen, product technical sheets, and transfer to the beneficiary.</p></li>
     </ol>
-    <div class="strip">
-      <figure><img src="raw.jpg" alt="Raw rib-eye steak with rosemary and spices"><figcaption>Raw material</figcaption></figure>
-      <figure><img src="chamber.jpg" alt="Beef cuts coated in koji on racks in a stainless-steel chamber"><figcaption>Fermentation with koji</figcaption></figure>
-      <figure><img src="plated.jpg" alt="Grilled steak on a plate"><figcaption>On the plate</figcaption></figure>
+    <div class="photos">
+      <figure><img src="p-mycelium.jpg" alt="White Aspergillus oryzae mycelium on rice grains" loading="lazy"><figcaption><em>A. oryzae</em> mycelium on rice</figcaption></figure>
+      <figure><img src="p-drying.jpg" alt="Koji on dehydrator trays" loading="lazy"><figcaption>Drying the koji</figcaption></figure>
+      <figure><img src="p-pork.jpg" alt="Slices of pork neck coated with koji powder" loading="lazy"><figcaption>Pork neck coated with koji</figcaption></figure>
+      <figure><img src="p-vacuum.jpg" alt="Vacuum-packed beef and pork samples" loading="lazy"><figcaption>Vacuum ageing at 2-4 °C</figcaption></figure>
+      <figure><img src="p-beef.jpg" alt="Beef slices with koji powder in a pan before cooking" loading="lazy"><figcaption>Beef with koji, before cooking</figcaption></figure>
+      <figure><img src="p-cooking.jpg" alt="Meat in a pan with a probe thermometer reading 75 °C" loading="lazy"><figcaption>Cooking to a 75 °C core temperature</figcaption></figure>
     </div>
-    <p class="note" style="font-size:0.82rem;color:var(--muted)">Illustrative images. Photographs of the project's own batches will be added as the work progresses.</p>
+    <p class="note" style="font-size:0.82rem;color:var(--muted)">Photographs from the project work, October - December 2026.</p>
   </div></section>
 
   <section id="results"><div class="wrap stack">
     <span class="kicker">Results</span>
-    <h2>What the project leaves behind</h2>
+    <h2>What the project showed</h2>
+    <p class="goal">The koji-powder ageing technology was developed for pork neck and beef, characterised in the laboratory, and validated in the kitchen of the restaurant Cimbru on 4 December 2026.</p>
+    <div class="figures" aria-label="Main results">
+      <div class="fig"><b>3.6×</b><span>more free amino acids in cooked beef</span></div>
+      <div class="fig"><b>1.9×</b><span>more amino acids released in the gastric phase of in vitro digestion, beef</span></div>
+      <div class="fig"><b>8.26</b><span>out of 9, overall liking of pork neck with koji (control 7.35)</span></div>
+      <div class="fig"><b>87%</b><span>purchase intent for pork neck with koji (control 61%)</span></div>
+    </div>
+    <div class="grid2" style="align-items:start">
+      <div class="chart" role="img" aria-label="Free amino acids in cooked meat, mg per 100 g dry matter: beef control 106, beef with koji 384, pork control 187, pork with koji 262">
+        <h3>Free amino acids in cooked meat</h3>
+        <div class="legend"><span><i class="sw c"></i>Control</span><span><i class="sw k"></i>With koji</span></div>
+      <div class="hrow"><span>Beef</span><div class="lines"><div class="ln"><span class="tr"><i class="c" style="width:26.5%"></i></span><b>106</b></div><div class="ln"><span class="tr"><i class="k" style="width:96.0%"></i></span><b>384</b></div></div></div>
+      <div class="hrow"><span>Pork neck</span><div class="lines"><div class="ln"><span class="tr"><i class="c" style="width:46.8%"></i></span><b>187</b></div><div class="ln"><span class="tr"><i class="k" style="width:65.5%"></i></span><b>262</b></div></div></div>
+      <div class="scale"><span></span><div><span style="left:0%">0</span><span style="left:25%">100</span><span style="left:50%">200</span><span style="left:75%">300</span><span style="left:100%">400</span></div></div>
+        <small>mg/100 g dry matter, LC-MS/MS, before digestion. The amino acids that increased include glutamic acid, leucine, isoleucine and valine, which are linked to umami and sweet taste.</small>
+      </div>
+      <div class="chart" role="img" aria-label="Hedonic scores, 1-9 scale, 31 panellists, for control and koji-treated meat">
+        <h3>Sensory evaluation</h3>
+        <div class="legend"><span><i class="sw c"></i>Control</span><span><i class="sw k"></i>With koji</span></div>
+      <p class="grp">Beef</p>
+      <div class="hrow"><span>Tenderness</span><div class="lines"><div class="ln"><span class="tr"><i class="c" style="width:67.1%"></i></span><b>6.37</b></div><div class="ln"><span class="tr"><i class="k" style="width:75.8%"></i></span><b>7.06</b></div></div></div>
+      <div class="hrow"><span>Juiciness</span><div class="lines"><div class="ln"><span class="tr"><i class="c" style="width:72.1%"></i></span><b>6.77</b></div><div class="ln"><span class="tr"><i class="k" style="width:78.2%"></i></span><b>7.26</b></div></div></div>
+      <div class="hrow"><span>Taste</span><div class="lines"><div class="ln"><span class="tr"><i class="c" style="width:78.6%"></i></span><b>7.29</b></div><div class="ln"><span class="tr"><i class="k" style="width:85.5%"></i></span><b>7.84</b></div></div></div>
+      <div class="hrow"><span>Overall liking</span><div class="lines"><div class="ln"><span class="tr"><i class="c" style="width:79.9%"></i></span><b>7.39</b></div><div class="ln"><span class="tr"><i class="k" style="width:85.1%"></i></span><b>7.81</b></div></div></div>
+      <p class="grp">Pork neck</p>
+      <div class="hrow"><span>Tenderness</span><div class="lines"><div class="ln"><span class="tr"><i class="c" style="width:81.5%"></i></span><b>7.52</b></div><div class="ln"><span class="tr"><i class="k" style="width:92.4%"></i></span><b>8.39</b></div></div></div>
+      <div class="hrow"><span>Juiciness</span><div class="lines"><div class="ln"><span class="tr"><i class="c" style="width:78.2%"></i></span><b>7.26</b></div><div class="ln"><span class="tr"><i class="k" style="width:89.5%"></i></span><b>8.16</b></div></div></div>
+      <div class="hrow"><span>Taste</span><div class="lines"><div class="ln"><span class="tr"><i class="c" style="width:76.2%"></i></span><b>7.10</b></div><div class="ln"><span class="tr"><i class="k" style="width:91.5%"></i></span><b>8.32</b></div></div></div>
+      <div class="hrow"><span>Overall liking</span><div class="lines"><div class="ln"><span class="tr"><i class="c" style="width:79.4%"></i></span><b>7.35</b></div><div class="ln"><span class="tr"><i class="k" style="width:90.8%"></i></span><b>8.26</b></div></div></div>
+      <div class="scale"><span></span><div><span style="left:0%">1</span><span style="left:25%">3</span><span style="left:50%">5</span><span style="left:75%">7</span><span style="left:100%">9</span></div></div>
+        <small>9-point hedonic scale, 31 panellists, approved by the USAMV Cluj-Napoca Bioethics Committee.</small>
+      </div>
+    </div>
+    <h3>Other results</h3>
     <ul class="plain">
-      <li>at least two experimentally validated fermentation protocols;</li>
-      <li>product technical sheets and implementation guides for the beneficiary;</li>
-      <li>research reports on the composition, safety and sensory quality of the products;</li>
-      <li>a technology at TRL 5, integrated into the restaurant's operations.</li>
+      <li>Meat treated with koji lost less water during cooking (dry matter 43.9% against 50.8% in pork), consistent with the higher juiciness perceived by the panel.</li>
+      <li>Reducing sugars increased about fourfold and the crust browned more strongly, so browning time is shortened for koji dishes.</li>
+      <li>All cooked samples had total bacterial counts below 10 CFU/g and yeasts and moulds below 100 CFU/g, the detection limits.</li>
+      <li>The treatment added no off-odours (score below 0.4 out of 10); panellists described the koji samples as “more tender”, with a “more intense” and “umami” taste.</li>
     </ul>
-    <p>Results obtained: <span class="todo">public summary, at project end</span></p>
-    <p>Dissemination: <span class="todo">articles, conference papers, events</span></p>
+    <p class="caveat">The results come from a single batch per type of meat and will be checked on further batches. The data from the intestinal phase of in vitro digestion need confirmation by peptide analysis.</p>
+    <h3>Deliverables</h3>
+    <ul class="plain">
+      <li>two technological protocols for koji ageing, for pork neck and beef;</li>
+      <li>a protocol for producing, drying and storing the koji powder;</li>
+      <li>dish technical sheets and critical control points, handed over to the beneficiary;</li>
+      <li>a technology at TRL 5, validated in the kitchen of the restaurant Cimbru.</li>
+    </ul>
+    <p><strong>Dissemination:</strong> the bilingual project website; a scientific article for an ISI journal in food science is in preparation.</p>
   </div></section>
 
   <section id="team"><div class="wrap stack">
@@ -368,7 +442,7 @@ footer .wrap { padding-block: 24px 48px; display: flex; flex-direction: column; 
     <img src="cimbru.png" alt="Cimbru Restaurant logo">
   </div>
   <p>This project is funded by the Romanian Ministry of Education and Research, through UEFISCDI, under the National Plan for Research, Development and Innovation 2022-2027 (PNCDI IV), Innovation Voucher instrument, project code PN-IV-P7-7.1-CI-2025-0166, contract no. 3CI/2026.</p>
-  <p>Last updated: 16 October 2026</p>
+  <p>Last updated: 7 December 2026</p>
 </div></footer>
 </div>
 

@@ -27,6 +27,7 @@
   --hero-muted: #B9C4A4;
   --hero-line: #C9DC6E;
   --plate: #FFFFFF;         /* logo plate stays white in both themes */
+  --ctrl: #A3AE9F;          /* control samples in result charts */
   --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
   --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
@@ -35,14 +36,14 @@
   :root:not([data-theme="light"]) {
     --bg: #131813; --surface: #1C241E; --ink: #E9EEE6; --muted: #A3B0A6; --rule: #344038;
     --accent: #B9CC6A; --accent-soft: #2A331A; --mint: #5FD0A8; --meat: #F0A9A2; --meat-soft: #3A2220;
-    --hero-bg: #1F2B12; --hero-ink: #F3F6E8; --hero-muted: #B9C4A4; --hero-line: #C9DC6E; --plate: #FFFFFF;
+    --hero-bg: #1F2B12; --hero-ink: #F3F6E8; --hero-muted: #B9C4A4; --hero-line: #C9DC6E; --plate: #FFFFFF; --ctrl: #6B786E;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --bg: #131813; --surface: #1C241E; --ink: #E9EEE6; --muted: #A3B0A6; --rule: #344038;
   --accent: #B9CC6A; --accent-soft: #2A331A; --mint: #5FD0A8; --meat: #F0A9A2; --meat-soft: #3A2220;
-  --hero-bg: #1F2B12; --hero-ink: #F3F6E8; --hero-muted: #B9C4A4; --hero-line: #C9DC6E; --plate: #FFFFFF;
+  --hero-bg: #1F2B12; --hero-ink: #F3F6E8; --hero-muted: #B9C4A4; --hero-line: #C9DC6E; --plate: #FFFFFF; --ctrl: #6B786E;
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
@@ -112,7 +113,7 @@ section { display: flex; flex-direction: column; gap: 22px; }
 /* activities: a real sequence, laid out left to right */
 .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 0; counter-reset: s; }
 .steps li { counter-increment: s; border-top: 3px solid var(--accent); padding: 16px 20px 8px 0; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
-.steps li::before { content: "Stage " counter(s); font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+.steps li::before { content: "Etapa " counter(s); font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
 .steps p { color: var(--muted); font-size: 0.95rem; }
 
 /* results + gallery */
@@ -161,6 +162,35 @@ footer { border-top: 2px solid var(--ink); }
 footer .wrap { padding-block: 24px 48px; display: flex; flex-direction: column; gap: 18px; font-size: 0.9rem; color: var(--muted); }
 .logos { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center; background: var(--plate); border-radius: 8px; padding: 16px 20px; }
 .logos img { height: 64px; width: auto; }
+
+/* project photos */
+.photos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.photos img { aspect-ratio: 1 / 1; object-fit: cover; }
+@media (max-width: 700px) { .photos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* objective status */
+.objhead { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.done { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; background: var(--accent-soft); color: var(--accent); border-radius: 99px; padding: 3px 10px; white-space: nowrap; }
+
+/* result charts: one linear scale per chart */
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 0.85rem; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.sw { display: inline-block; width: 12px; height: 12px; border-radius: 2px; }
+.sw.c, .ln i.c { background: var(--ctrl); }
+.sw.k, .ln i.k { background: var(--accent); }
+.grp { font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-top: 4px; }
+.hrow { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 10px; align-items: center; font-size: 0.88rem; }
+.hrow > span { min-width: 0; }
+.lines { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.ln { display: flex; align-items: center; gap: 8px; }
+.ln .tr { flex: 1; min-width: 0; }
+.ln i { display: block; height: 11px; border-radius: 2px; }
+.ln b { font-family: var(--mono); font-weight: 500; font-size: 0.78rem; width: 2.6rem; text-align: right; font-variant-numeric: tabular-nums; }
+.scale { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 10px; }
+.scale div { position: relative; height: 1.1rem; font-family: var(--mono); font-size: 0.72rem; color: var(--muted); margin-right: calc(2.6rem + 8px); }
+.scale div span { position: absolute; top: 0; transform: translateX(-50%); }
+@media (max-width: 420px) { .hrow, .scale { grid-template-columns: 6.5rem minmax(0, 1fr); } }
+.caveat { font-size: 0.88rem; color: var(--muted); border-left: 3px solid var(--rule); padding-left: 12px; }
 </style>
 
 </head>
@@ -181,7 +211,7 @@ footer .wrap { padding-block: 24px 48px; display: flex; flex-direction: column; 
       <a class="lang" href="en.html" hreflang="en" lang="en" title="English version">EN</a>
     </nav>
     <div class="hero-text">
-      <span class="kicker">Cec de inovare · USAMV Cluj-Napoca × Cimbru</span>
+      <span class="kicker">Cec de inovare · USAMV Cluj-Napoca × Cimbru · proiect finalizat</span>
       <h1>KOJI<span>-</span>CIMBRU</h1>
       <p class="lede">Carne de porc și de vită, frăgezită în 2-3 zile de un mucegai nobil: <em>Aspergillus oryzae</em>.</p>
       <p class="sub">Dezvoltarea și validarea unei tehnologii inovative de fermentare cu koji pentru preparate din carne inspirate din gastronomia românească</p>
@@ -192,10 +222,10 @@ footer .wrap { padding-block: 24px 48px; display: flex; flex-direction: column; 
 <main>
   <div class="wrap">
     <div class="figures" aria-label="Proiectul în cifre">
-      <div class="fig"><b>48-72 h</b><span>durata fermentării cu koji</span></div>
-      <div class="fig"><b>2</b><span>aplicații: carne de porc și de vită</span></div>
-      <div class="fig"><b>6 luni</b><span>iulie - decembrie 2026</span></div>
-      <div class="fig"><b>TRL 5</b><span>nivelul de maturitate tehnologică vizat</span></div>
+      <div class="fig"><b>72 h</b><span>maturare cu koji, la 2-4 °C, în vid</span></div>
+      <div class="fig"><b>2</b><span>aplicații: ceafă de porc și carne de vită</span></div>
+      <div class="fig"><b>31</b><span>evaluatori în testul senzorial</span></div>
+      <div class="fig"><b>TRL 5</b><span>nivel de maturitate tehnologică atins</span></div>
     </div>
   </div>
 
@@ -217,11 +247,11 @@ footer .wrap { padding-block: 24px 48px; display: flex; flex-direction: column; 
         <div class="track"><i class="b-trad"></i></div>
       </div>
       <div class="bar-row">
-        <div class="lab"><span>Fermentare cu koji</span><b>48-72 h</b></div>
+        <div class="lab"><span>Maturare cu koji</span><b>72 h</b></div>
         <div class="track"><i class="b-koji"></i></div>
       </div>
       <div class="axis"><span>0</span><span>10</span><span>20</span><span>30 de zile</span></div>
-      <small>Durate estimate pe baza literaturii; proiectul le testează experimental pentru carnea de porc și de vită.</small>
+      <small>Maturarea tradițională: durată estimată din literatură. Maturarea cu koji: 72 h la 2-4 °C, în vid, testată în proiect pe ceafă de porc și pe carne de vită.</small>
     </div>
     <figure><img src="seasoned.jpg" alt="Friptură crudă de vită condimentată cu ulei, usturoi, rozmarin și piper"></figure>
     </div>
@@ -236,10 +266,10 @@ footer .wrap { padding-block: 24px 48px; display: flex; flex-direction: column; 
     <h2>Ce ne propunem</h2>
     <p class="goal">O tehnologie controlată de fermentare cu koji pentru preparate din carne de porc și de vită, care îmbunătățește calitatea senzorială, scurtează maturarea și crește siguranța și stabilitatea microbiologică.</p>
     <div class="grid2">
-      <div class="obj"><span class="n">O1</span><h3>Dezvoltarea și optimizarea procesului</h3><p>Stabilirea parametrilor tehnologici (tipul și doza culturii, timp, temperatură, umiditate) pentru două aplicații: carnea de porc, pentru frăgezire mai rapidă și gust umami, și carnea de vită, pentru complexitate aromatică, textură și stabilitate.</p></div>
-      <div class="obj"><span class="n">O2</span><h3>Caracterizare biochimică și microbiologică</h3><p>Parametri fizico-chimici (pH, activitatea apei, compoziție proximată, culoare), analize microbiologice pentru siguranța alimentară, efectul tratamentului termic și profilul compușilor formați (aminoacizi liberi, peptide, metaboliți), inclusiv prin HPLC.</p></div>
-      <div class="obj"><span class="n">O3</span><h3>Evaluare senzorială și validare</h3><p>Textura, aroma, gustul și acceptabilitatea generală, evaluate printr-un test hedonic în 9 puncte, corelate cu datele analitice și comparate cu metodele tradiționale de procesare.</p></div>
-      <div class="obj"><span class="n">O4</span><h3>Transfer tehnologic și valorificare</h3><p>Protocoale tehnologice, fișe tehnice și ghiduri de implementare, precum și validarea aplicațiilor în condiții reale de utilizare la Cimbru.</p></div>
+      <div class="obj"><div class="objhead"><span class="n">O1</span><span class="done">Realizat</span></div><h3>Dezvoltarea și optimizarea procesului</h3><p>Stabilirea parametrilor tehnologici (tipul și doza culturii, timp, temperatură, umiditate) pentru două aplicații: carnea de porc, pentru frăgezire mai rapidă și gust umami, și carnea de vită, pentru complexitate aromatică, textură și stabilitate.</p></div>
+      <div class="obj"><div class="objhead"><span class="n">O2</span><span class="done">Realizat</span></div><h3>Caracterizare biochimică și microbiologică</h3><p>Parametri fizico-chimici (pH, activitatea apei, compoziție proximată, culoare), analize microbiologice pentru siguranța alimentară, efectul tratamentului termic și profilul compușilor formați (aminoacizi liberi, peptide, metaboliți), inclusiv prin HPLC.</p></div>
+      <div class="obj"><div class="objhead"><span class="n">O3</span><span class="done">Realizat</span></div><h3>Evaluare senzorială și validare</h3><p>Textura, aroma, gustul și acceptabilitatea generală, evaluate printr-un test hedonic în 9 puncte, corelate cu datele analitice și comparate cu metodele tradiționale de procesare.</p></div>
+      <div class="obj"><div class="objhead"><span class="n">O4</span><span class="done">Realizat</span></div><h3>Transfer tehnologic și valorificare</h3><p>Protocoale tehnologice, fișe tehnice și ghiduri de implementare, precum și validarea aplicațiilor în condiții reale de utilizare la Cimbru.</p></div>
     </div>
   </div></section>
 
@@ -252,25 +282,69 @@ footer .wrap { padding-block: 24px 48px; display: flex; flex-direction: column; 
       <li><h3>Caracterizare și evaluare</h3><p>Analize fizico-chimice, microbiologice și biochimice, urmate de evaluarea senzorială.</p></li>
       <li><h3>Validare și transfer</h3><p>Validare în bucătăria Cimbru, fișe tehnice de produs și transfer către beneficiar.</p></li>
     </ol>
-    <div class="strip">
-      <figure><img src="raw.jpg" alt="Antricot crud de vită cu rozmarin și condimente"><figcaption>Materia primă</figcaption></figure>
-      <figure><img src="chamber.jpg" alt="Bucăți de carne de vită acoperite cu koji, pe grătare, într-o cameră din inox"><figcaption>Fermentare cu koji</figcaption></figure>
-      <figure><img src="plated.jpg" alt="Friptură la grătar, servită în farfurie"><figcaption>În farfurie</figcaption></figure>
+    <div class="photos">
+      <figure><img src="p-mycelium.jpg" alt="Miceliu alb de Aspergillus oryzae pe boabe de orez" loading="lazy"><figcaption>Miceliu de <em>A. oryzae</em> pe orez</figcaption></figure>
+      <figure><img src="p-drying.jpg" alt="Koji pe tăvile deshidratorului" loading="lazy"><figcaption>Uscarea koji</figcaption></figure>
+      <figure><img src="p-pork.jpg" alt="Felii de ceafă de porc acoperite cu pulbere de koji" loading="lazy"><figcaption>Ceafă de porc acoperită cu koji</figcaption></figure>
+      <figure><img src="p-vacuum.jpg" alt="Probe de vită și porc ambalate în vid" loading="lazy"><figcaption>Maturare în vid, la 2-4 °C</figcaption></figure>
+      <figure><img src="p-beef.jpg" alt="Felii de vită cu pulbere de koji în tigaie, înainte de gătire" loading="lazy"><figcaption>Vită cu koji, înainte de gătire</figcaption></figure>
+      <figure><img src="p-cooking.jpg" alt="Carne în tigaie, cu termometru cu sondă care arată 75 °C" loading="lazy"><figcaption>Gătire până la 75 °C în centrul termic</figcaption></figure>
     </div>
-    <p class="note" style="font-size:0.82rem;color:var(--muted)">Imagini ilustrative. Fotografiile șarjelor proprii ale proiectului vor fi adăugate pe măsură ce lucrările avansează.</p>
+    <p class="note" style="font-size:0.82rem;color:var(--muted)">Fotografii din lucrările proiectului, octombrie - decembrie 2026.</p>
   </div></section>
 
   <section id="results"><div class="wrap stack">
     <span class="kicker">Rezultate</span>
-    <h2>Ce rămâne după proiect</h2>
+    <h2>Ce a arătat proiectul</h2>
+    <p class="goal">Tehnologia de maturare cu pulbere de koji a fost dezvoltată pentru ceafă de porc și carne de vită, caracterizată în laborator și validată în bucătăria restaurantului Cimbru la 4 decembrie 2026.</p>
+    <div class="figures" aria-label="Rezultate principale">
+      <div class="fig"><b>3,6×</b><span>mai mulți aminoacizi liberi în carnea de vită gătită</span></div>
+      <div class="fig"><b>1,9×</b><span>mai mulți aminoacizi eliberați în faza gastrică a digestiei in vitro, la vită</span></div>
+      <div class="fig"><b>8,26</b><span>din 9, impresia generală pentru ceafa de porc cu koji (martor 7,35)</span></div>
+      <div class="fig"><b>87%</b><span>intenție de cumpărare pentru ceafa de porc cu koji (martor 61%)</span></div>
+    </div>
+    <div class="grid2" style="align-items:start">
+      <div class="chart" role="img" aria-label="Aminoacizi liberi în carnea gătită, mg la 100 g substanță uscată: vită martor 106, vită cu koji 384, porc martor 187, porc cu koji 262">
+        <h3>Aminoacizi liberi în carnea gătită</h3>
+        <div class="legend"><span><i class="sw c"></i>Martor</span><span><i class="sw k"></i>Cu koji</span></div>
+      <div class="hrow"><span>Carne de vită</span><div class="lines"><div class="ln"><span class="tr"><i class="c" style="width:26.5%"></i></span><b>106</b></div><div class="ln"><span class="tr"><i class="k" style="width:96.0%"></i></span><b>384</b></div></div></div>
+      <div class="hrow"><span>Ceafă de porc</span><div class="lines"><div class="ln"><span class="tr"><i class="c" style="width:46.8%"></i></span><b>187</b></div><div class="ln"><span class="tr"><i class="k" style="width:65.5%"></i></span><b>262</b></div></div></div>
+      <div class="scale"><span></span><div><span style="left:0%">0</span><span style="left:25%">100</span><span style="left:50%">200</span><span style="left:75%">300</span><span style="left:100%">400</span></div></div>
+        <small>mg/100 g substanță uscată, LC-MS/MS, înainte de digestie. Printre aminoacizii care au crescut se află acidul glutamic, leucina, izoleucina și valina, asociați gustului umami și dulce.</small>
+      </div>
+      <div class="chart" role="img" aria-label="Scoruri hedonice, scala 1-9, 31 de evaluatori, pentru carnea martor și cea tratată cu koji">
+        <h3>Evaluare senzorială</h3>
+        <div class="legend"><span><i class="sw c"></i>Martor</span><span><i class="sw k"></i>Cu koji</span></div>
+      <p class="grp">Carne de vită</p>
+      <div class="hrow"><span>Frăgezime</span><div class="lines"><div class="ln"><span class="tr"><i class="c" style="width:67.1%"></i></span><b>6,37</b></div><div class="ln"><span class="tr"><i class="k" style="width:75.8%"></i></span><b>7,06</b></div></div></div>
+      <div class="hrow"><span>Suculență</span><div class="lines"><div class="ln"><span class="tr"><i class="c" style="width:72.1%"></i></span><b>6,77</b></div><div class="ln"><span class="tr"><i class="k" style="width:78.2%"></i></span><b>7,26</b></div></div></div>
+      <div class="hrow"><span>Gust</span><div class="lines"><div class="ln"><span class="tr"><i class="c" style="width:78.6%"></i></span><b>7,29</b></div><div class="ln"><span class="tr"><i class="k" style="width:85.5%"></i></span><b>7,84</b></div></div></div>
+      <div class="hrow"><span>Impresie generală</span><div class="lines"><div class="ln"><span class="tr"><i class="c" style="width:79.9%"></i></span><b>7,39</b></div><div class="ln"><span class="tr"><i class="k" style="width:85.1%"></i></span><b>7,81</b></div></div></div>
+      <p class="grp">Ceafă de porc</p>
+      <div class="hrow"><span>Frăgezime</span><div class="lines"><div class="ln"><span class="tr"><i class="c" style="width:81.5%"></i></span><b>7,52</b></div><div class="ln"><span class="tr"><i class="k" style="width:92.4%"></i></span><b>8,39</b></div></div></div>
+      <div class="hrow"><span>Suculență</span><div class="lines"><div class="ln"><span class="tr"><i class="c" style="width:78.2%"></i></span><b>7,26</b></div><div class="ln"><span class="tr"><i class="k" style="width:89.5%"></i></span><b>8,16</b></div></div></div>
+      <div class="hrow"><span>Gust</span><div class="lines"><div class="ln"><span class="tr"><i class="c" style="width:76.2%"></i></span><b>7,10</b></div><div class="ln"><span class="tr"><i class="k" style="width:91.5%"></i></span><b>8,32</b></div></div></div>
+      <div class="hrow"><span>Impresie generală</span><div class="lines"><div class="ln"><span class="tr"><i class="c" style="width:79.4%"></i></span><b>7,35</b></div><div class="ln"><span class="tr"><i class="k" style="width:90.8%"></i></span><b>8,26</b></div></div></div>
+      <div class="scale"><span></span><div><span style="left:0%">1</span><span style="left:25%">3</span><span style="left:50%">5</span><span style="left:75%">7</span><span style="left:100%">9</span></div></div>
+        <small>Scala hedonică de 9 puncte, 31 de evaluatori, cu avizul Comisiei de Bioetică a USAMV Cluj-Napoca.</small>
+      </div>
+    </div>
+    <h3>Alte rezultate</h3>
     <ul class="plain">
-      <li>cel puțin două protocoale de fermentare validate experimental;</li>
-      <li>fișe tehnice de produs și ghiduri de implementare pentru beneficiar;</li>
-      <li>rapoarte de cercetare privind compoziția, siguranța și calitatea senzorială a produselor;</li>
-      <li>o tehnologie la TRL 5, integrată în activitatea restaurantului.</li>
+      <li>Carnea cu koji a pierdut mai puțină apă la gătire (substanță uscată 43,9% față de 50,8% la porc), în acord cu suculența mai mare percepută de evaluatori.</li>
+      <li>Zaharurile reducătoare au crescut de aproximativ 4 ori, iar crusta s-a rumenit mai intens; de aceea, timpul de rumenire se reduce la preparatele cu koji.</li>
+      <li>Toate probele gătite au avut sub 10 UFC/g germeni totali și sub 100 UFC/g drojdii și mucegaiuri, adică sub limita de detecție.</li>
+      <li>Tratamentul nu a introdus mirosuri străine (scor sub 0,4 din 10); evaluatorii au descris probele cu koji ca „mai fragede”, cu gust „mai intens” și „umami”.</li>
     </ul>
-    <p>Rezultate obținute: <span class="todo">rezumat public, la finalul proiectului</span></p>
-    <p>Diseminare: <span class="todo">articole, lucrări la conferințe, evenimente</span></p>
+    <p class="caveat">Rezultatele provin dintr-un singur lot pe tip de carne și vor fi verificate pe loturi suplimentare. Datele din faza intestinală a digestiei in vitro necesită confirmare prin determinarea peptidelor.</p>
+    <h3>Livrabile</h3>
+    <ul class="plain">
+      <li>două protocoale tehnologice de maturare cu koji, pentru ceafă de porc și carne de vită;</li>
+      <li>protocolul de obținere, uscare și depozitare a pulberii de koji;</li>
+      <li>fișe tehnice ale preparatelor și puncte critice de control, predate beneficiarului;</li>
+      <li>tehnologie la TRL 5, validată în bucătăria restaurantului Cimbru.</li>
+    </ul>
+    <p><strong>Diseminare:</strong> pagina web bilingvă a proiectului; un articol științific pentru o revistă ISI din domeniul științei alimentelor este în pregătire.</p>
   </div></section>
 
   <section id="team"><div class="wrap stack">
@@ -368,7 +442,7 @@ footer .wrap { padding-block: 24px 48px; display: flex; flex-direction: column; 
     <img src="cimbru.png" alt="Sigla restaurantului Cimbru">
   </div>
   <p>Acest proiect este finanțat de Ministerul Educației și Cercetării, prin UEFISCDI, în cadrul Planului Național de Cercetare, Dezvoltare și Inovare 2022-2027 (PNCDI IV), instrumentul Cec de inovare, cod proiect PN-IV-P7-7.1-CI-2025-0166, contract nr. 3CI/2026.</p>
-  <p>Ultima actualizare: 16 octombrie 2026</p>
+  <p>Ultima actualizare: 7 decembrie 2026</p>
 </div></footer>
 </div>
 
